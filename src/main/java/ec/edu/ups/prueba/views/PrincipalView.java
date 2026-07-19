@@ -4,17 +4,46 @@
  */
 package ec.edu.ups.prueba.views;
 
+import ec.edu.ups.prueba.DAO.LibroDAO;
+import ec.edu.ups.prueba.DAO.LibroDAOMemoria;
+import ec.edu.ups.prueba.DAO.PrestamoDAO;
+import ec.edu.ups.prueba.DAO.PrestamoDAOMemoria;
+import ec.edu.ups.prueba.DAO.UsuarioDAO;
+import ec.edu.ups.prueba.DAO.UsuarioDAOMemoria;
+import ec.edu.ups.prueba.controllers.LibroController;
+import ec.edu.ups.prueba.controllers.PrestamoController;
+import ec.edu.ups.prueba.controllers.UsuarioController;
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author User
  */
 public class PrincipalView extends javax.swing.JFrame {
 
+    private UsuarioDAO usuarioDAO;
+    private LibroDAO libroDAO;
+    private PrestamoDAO prestamoDAO;
+    private RegistrarPrestamoView registrarPrestamoView;
+    private ConsultarPrestamosView consultarPrestamosView;
+    private UsuarioController usuarioController;
+    private LibroController libroController;
+    private PrestamoController prestamoController;
+    
     /**
      * Creates new form PrincipalView
      */
     public PrincipalView() {
         initComponents();
+        registrarPrestamoView = new RegistrarPrestamoView();
+        consultarPrestamosView = new ConsultarPrestamosView();
+        prestamoDAO = new PrestamoDAOMemoria();
+        libroDAO = new LibroDAOMemoria();
+        usuarioDAO = new UsuarioDAOMemoria();
+        usuarioController = new UsuarioController(usuarioDAO);
+        libroController = new LibroController(libroDAO);
+        prestamoController = new PrestamoController(prestamoDAO, usuarioController, libroController, 
+            consultarPrestamosView, registrarPrestamoView);
     }
 
     /**
@@ -42,6 +71,7 @@ public class PrincipalView extends javax.swing.JFrame {
 
         registrarPrestamoMenuItem.setMnemonic('o');
         registrarPrestamoMenuItem.setText("Registrar Prestamo");
+        registrarPrestamoMenuItem.addActionListener(this::registrarPrestamoMenuItemActionPerformed);
         prestamoMenu.add(registrarPrestamoMenuItem);
 
         menuBar.add(prestamoMenu);
@@ -51,6 +81,7 @@ public class PrincipalView extends javax.swing.JFrame {
 
         consultarPrestamosMenuItem.setMnemonic('t');
         consultarPrestamosMenuItem.setText("Consultar Prestamos");
+        consultarPrestamosMenuItem.addActionListener(this::consultarPrestamosMenuItemActionPerformed);
         consultasMenu.add(consultarPrestamosMenuItem);
 
         menuBar.add(consultasMenu);
@@ -60,6 +91,7 @@ public class PrincipalView extends javax.swing.JFrame {
 
         cerrarAplicacionMenuItem.setMnemonic('c');
         cerrarAplicacionMenuItem.setText("Cerrar Aplicacion");
+        cerrarAplicacionMenuItem.addActionListener(this::cerrarAplicacionMenuItemActionPerformed);
         salirMenu.add(cerrarAplicacionMenuItem);
 
         menuBar.add(salirMenu);
@@ -79,6 +111,26 @@ public class PrincipalView extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void registrarPrestamoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarPrestamoMenuItemActionPerformed
+        if(!registrarPrestamoView.isVisible()){
+            desktopPane.remove(registrarPrestamoView);
+            registrarPrestamoView.setVisible(true);
+            desktopPane.add(registrarPrestamoView);
+        }
+    }//GEN-LAST:event_registrarPrestamoMenuItemActionPerformed
+
+    private void consultarPrestamosMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarPrestamosMenuItemActionPerformed
+        if(!consultarPrestamosView.isVisible()){
+            desktopPane.remove(consultarPrestamosView);
+            consultarPrestamosView.setVisible(true);
+            desktopPane.add(consultarPrestamosView);
+        }
+    }//GEN-LAST:event_consultarPrestamosMenuItemActionPerformed
+
+    private void cerrarAplicacionMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cerrarAplicacionMenuItemActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_cerrarAplicacionMenuItemActionPerformed
 
     /**
      * @param args the command line arguments

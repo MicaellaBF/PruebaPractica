@@ -15,4 +15,5 @@ public interface PrestamoDAO {
     void crear(Prestamo prestamo);
     void devolver(Prestamo prestamo);
     List<Prestamo> listarPrestamos(String cedula);
+    List<Prestamo> listar();
 }

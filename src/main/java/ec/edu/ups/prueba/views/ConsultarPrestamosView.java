@@ -4,19 +4,96 @@
  */
 package ec.edu.ups.prueba.views;
 
+import ec.edu.ups.prueba.models.Prestamo;
+import java.text.SimpleDateFormat;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author User
  */
 public class ConsultarPrestamosView extends javax.swing.JInternalFrame {
 
+    private DefaultTableModel modelo; 
+    
+    public JButton getBtnBuscar() {
+        return btnBuscar;
+    }
+
+    public void setBtnBuscar(JButton btnBuscar) {
+        this.btnBuscar = btnBuscar;
+    }
+
+    public JButton getBtnDevolver() {
+        return btnDevolver;
+    }
+
+    public void setBtnDevolver(JButton btnDevolver) {
+        this.btnDevolver = btnDevolver;
+    }
+
+    public JTextField getTxtCedula() {
+        return txtCedula;
+    }
+
+    public void setTxtCedula(JTextField txtCedula) {
+        this.txtCedula = txtCedula;
+    }
+
+    public JTable getTblPrestamos() {
+        return tblPrestamos;
+    }
+
+    public void setTblPrestamos(JTable tblPrestamos) {
+        this.tblPrestamos = tblPrestamos;
+    }
+    
+    
+    public void mostrarInformacion(String mensaje){
+        JOptionPane.showMessageDialog(this, mensaje);
+    }
+    
+    public boolean confirmarEliminacion(String mensaje){
+        int respuesta = JOptionPane.showConfirmDialog(this, mensaje, "Confirmar eliminacion", JOptionPane.YES_NO_OPTION);
+        return respuesta == JOptionPane.YES_OPTION;
+    }
+
     /**
      * Creates new form ConsultarPrestamosView
      */
     public ConsultarPrestamosView() {
         initComponents();
+        configurarTabla();
     }
 
+    public void configurarTabla(){
+        modelo = new DefaultTableModel();
+        modelo.addColumn("ISBN");
+        modelo.addColumn("Libro");
+        modelo.addColumn("Fecha Prestamo");
+        modelo.addColumn("Fecha Devolucion");
+        modelo.addColumn("Estado");
+        tblPrestamos.setModel(modelo);
+    }
+    SimpleDateFormat formato = new SimpleDateFormat();
+    public void cargarDatos(List<Prestamo> prestamos){
+        modelo.setRowCount(0);
+        for (Prestamo prestamo : prestamos) {
+            Object[] fila = {
+                prestamo.getLibro().getIsbn(),
+                prestamo.getLibro().getTitulo(),
+                formato.format(prestamo.getFechaPrestamo()),
+                formato.format(prestamo.getFechaDevolucion()),
+                prestamo.getEstado()
+            };
+            modelo.addRow(fila);
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -30,7 +107,7 @@ public class ConsultarPrestamosView extends javax.swing.JInternalFrame {
         txtCedula = new javax.swing.JTextField();
         btnBuscar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblPrestamos = new javax.swing.JTable();
         btnDevolver = new javax.swing.JButton();
 
         setClosable(true);
@@ -38,6 +115,7 @@ public class ConsultarPrestamosView extends javax.swing.JInternalFrame {
         setIconifiable(true);
         setMaximizable(true);
         setResizable(true);
+        setTitle("Consulta de prestamos");
 
         jLabel1.setText("Cedula");
 
@@ -46,7 +124,7 @@ public class ConsultarPrestamosView extends javax.swing.JInternalFrame {
         btnBuscar.setText("Buscar");
         btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblPrestamos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -57,7 +135,7 @@ public class ConsultarPrestamosView extends javax.swing.JInternalFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblPrestamos);
 
         btnDevolver.setText("Devolver");
 
@@ -111,7 +189,7 @@ public class ConsultarPrestamosView extends javax.swing.JInternalFrame {
     private javax.swing.JButton btnDevolver;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblPrestamos;
     private javax.swing.JTextField txtCedula;
     // End of variables declaration//GEN-END:variables
 }

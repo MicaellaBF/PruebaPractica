@@ -55,7 +55,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return "Libro{" + "isbn=" + isbn + ", titulo=" + titulo + ", autor=" + autor + ", anio=" + anio + '}';
+        return  isbn;
     }
     
 }

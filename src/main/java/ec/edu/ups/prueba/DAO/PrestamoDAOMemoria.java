@@ -40,4 +40,9 @@ public class PrestamoDAOMemoria implements PrestamoDAO{
         }
         return filtro;
     }
+
+    @Override
+    public List<Prestamo> listar() {
+        return prestamos;
+    }
 }

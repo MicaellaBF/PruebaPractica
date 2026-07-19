@@ -4,11 +4,67 @@
  */
 package ec.edu.ups.prueba.views;
 
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
 /**
  *
  * @author User
  */
 public class RegistrarPrestamoView extends javax.swing.JInternalFrame {
+
+    public JButton getBtnCancelar() {
+        return btnCancelar;
+    }
+
+    public void setBtnCancelar(JButton btnCancelar) {
+        this.btnCancelar = btnCancelar;
+    }
+
+    public JButton getBtnRegistrar() {
+        return btnRegistrar;
+    }
+
+    public void setBtnRegistrar(JButton btnRegistrar) {
+        this.btnRegistrar = btnRegistrar;
+    }
+
+    public JTextField getTxtCedula() {
+        return txtCedula;
+    }
+
+    public void setTxtCedula(JTextField txtCedula) {
+        this.txtCedula = txtCedula;
+    }
+
+    public JTextField getTxtDevolucion() {
+        return txtDevolucion;
+    }
+
+    public void setTxtDevolucion(JTextField txtDevolucion) {
+        this.txtDevolucion = txtDevolucion;
+    }
+
+    public JTextField getTxtIsbn() {
+        return txtIsbn;
+    }
+
+    public void setTxtIsbn(JTextField txtIsbn) {
+        this.txtIsbn = txtIsbn;
+    }
+
+    public JTextField getTxtPrestamo() {
+        return txtPrestamo;
+    }
+
+    public void setTxtPrestamo(JTextField txtPrestamo) {
+        this.txtPrestamo = txtPrestamo;
+    }
+    
+    public void mostrarInformacion(String mensaje){
+        JOptionPane.showMessageDialog(this, mensaje);
+    }
 
     /**
      * Creates new form RegistrarPrestamoView
